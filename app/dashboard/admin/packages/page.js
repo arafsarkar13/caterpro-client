@@ -5,7 +5,6 @@ import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Pagination from "@/components/pagination";
 
 export default function AdminPackagesPage() {
   const [data, setData] = useState(null);
@@ -13,7 +12,6 @@ export default function AdminPackagesPage() {
   const [visibility, setVisibility] = useState("");
   const [page, setPage] = useState(1);
   const [error, setError] = useState("");
-  const [categories, setCategories] = useState([]);
 
   function load(p = 1) {
     const params = new URLSearchParams({ page: p, limit: 10 });
@@ -26,10 +24,6 @@ export default function AdminPackagesPage() {
 
   useEffect(() => {
     load(1);
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/categories`)
-      .then((r) => r.json())
-      .then((res) => setCategories(res.data || []))
-      .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

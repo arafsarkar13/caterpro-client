@@ -5,7 +5,6 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import StatusBadge from "@/components/status-badge";
 
 function StatCard({ label, value }) {
   return (

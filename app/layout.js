@@ -1,5 +1,7 @@
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/navbar";
+import Providers from "@/components/providers";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body" });
@@ -13,7 +15,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Navbar />
+        {children}
+        <Providers />
+      </body>
     </html>
   );
 }

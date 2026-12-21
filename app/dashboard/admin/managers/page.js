@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -85,7 +86,9 @@ export default function AdminManagersPage() {
             <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
               <div>
                 <div className="flex items-center gap-3">
-                  <p className="font-semibold">{m.businessName || m.name}</p>
+                  <Link href={`/dashboard/admin/managers/${m.id || m._id}`} className="font-semibold text-primary hover:underline">
+                    {m.businessName || m.name}
+                  </Link>
                   {m.isActive === false && <span className="rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-semibold text-red-800">Deactivated</span>}
                 </div>
                 <p className="text-sm text-muted-foreground">

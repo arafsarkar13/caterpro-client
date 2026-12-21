@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import Pagination from "@/components/pagination";
 
 const ROLES = ["customer", "manager", "admin"];
 const selectClass =
@@ -85,7 +85,9 @@ export default function AdminCustomersPage() {
             <tbody className="divide-y divide-border">
               {data?.data.map((u) => (
                 <tr key={u.id || u._id}>
-                  <td className="px-5 py-3 font-medium">{u.name}</td>
+                  <td className="px-5 py-3 font-medium">
+                    <Link href={`/dashboard/admin/customers/${u.id || u._id}`} className="text-primary hover:underline">{u.name}</Link>
+                  </td>
                   <td className="px-5 py-3">{u.email}</td>
                   <td className="px-5 py-3">{u.phone || "-"}</td>
                   <td className="px-5 py-3">

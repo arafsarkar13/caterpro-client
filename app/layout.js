@@ -1,6 +1,8 @@
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
+import ChatWidget from "@/components/chat-widget";
 import Providers from "@/components/providers";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
@@ -17,7 +19,11 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <Navbar />
-        {children}
+        <div className="flex min-h-[calc(100vh-4rem)] flex-col">
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </div>
+        <ChatWidget />
         <Providers />
       </body>
     </html>

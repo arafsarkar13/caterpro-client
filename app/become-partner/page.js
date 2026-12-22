@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import PartnerApplicationSection from "@/components/partner-application-section";
 
 export const metadata = {
   title: "Become a Catering Partner | CaterPro",
@@ -64,6 +65,10 @@ export default function BecomePartnerPage() {
             <p className="mt-2 text-sm text-muted-foreground">{item.text}</p>
           </Card>
         ))}
+      </div>
+
+      <div className="mt-16">
+        <PartnerApplicationSection />
       </div>
 
       <Card className="mt-16">

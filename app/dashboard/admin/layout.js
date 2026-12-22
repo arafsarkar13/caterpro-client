@@ -9,6 +9,7 @@ const nav = [
   { href: "/dashboard/admin/categories", label: "Categories" },
   { href: "/dashboard/admin/bookings", label: "Bookings" },
   { href: "/dashboard/admin/transactions", label: "Transactions" },
+  { href: "/dashboard/admin/partner-applications", label: "Partner Applications" },
 ];
 
 export default async function AdminLayout({ children }) {

@@ -6,6 +6,7 @@ const nav = [
   { href: "/dashboard/manager/packages", label: "My Packages" },
   { href: "/dashboard/manager/requests", label: "Booking Requests" },
   { href: "/dashboard/manager/events", label: "Events" },
+  { href: "/dashboard/manager/calendar", label: "Event Calendar" },
   { href: "/dashboard/manager/payments", label: "Payments & Revenue" },
   { href: "/dashboard/manager/profile", label: "Business Profile" },
 ];

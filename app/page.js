@@ -50,7 +50,7 @@ export default async function Home() {
               <Link href="/packages">Explore Catering Services</Link>
             </Button>
             <Button asChild variant="glass" size="lg">
-              <Link href="/register">Become a Catering Partner</Link>
+              <Link href="/become-partner">Become a Catering Partner</Link>
             </Button>
           </div>
           <div className="mt-12">

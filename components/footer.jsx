@@ -21,7 +21,7 @@ export default function Footer() {
             <li><Link href="/packages" className="hover:text-accent">Catering Packages</Link></li>
             <li><Link href="/about" className="hover:text-accent">About Us</Link></li>
             <li><Link href="/contact" className="hover:text-accent">Contact Us</Link></li>
-            <li><Link href="/register" className="hover:text-accent">Become a Partner</Link></li>
+            <li><Link href="/become-partner" className="hover:text-accent">Become a Partner</Link></li>
           </ul>
         </div>
 

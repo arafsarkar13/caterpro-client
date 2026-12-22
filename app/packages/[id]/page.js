@@ -4,6 +4,7 @@ import { apiGet } from "@/lib/api-server";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import BookingForm from "@/components/booking-form";
+import WishlistButton from "@/components/wishlist-button";
 
 export const dynamic = "force-dynamic";
 
@@ -108,6 +109,10 @@ export default async function PackageDetailPage({ params }) {
               <p className="mt-1 text-sm text-muted-foreground">Minimum {pkg.minGuests} guests</p>
 
               <div className="my-5 border-t border-border" />
+
+              <div className="mb-4">
+                <WishlistButton packageId={pkg._id} />
+              </div>
 
               <BookingForm
                 packageId={pkg._id}

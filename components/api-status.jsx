@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// Shows whether the frontend can reach the Express backend (useful during deployment).
+// Small status dot showing whether the frontend can reach the Express backend.
 export default function ApiStatus() {
   const [state, setState] = useState({ loading: true });
 
@@ -14,20 +14,17 @@ export default function ApiStatus() {
       .catch(() => setState({ loading: false, error: true }));
   }, []);
 
-  let text = "Checking server connection...";
-  if (!state.loading && state.error) text = "Server not reachable yet";
-  if (!state.loading && state.data) {
-    text = `Server online | Database: ${state.data.database}`;
-  }
+  const connected = !state.loading && !!state.data;
+  const failed = !state.loading && !state.data;
+  const label = connected ? "Server online" : failed ? "Server offline" : "Checking server...";
 
   return (
-    <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white">
-      <span
-        className={`h-2.5 w-2.5 rounded-full ${
-          state.data ? "bg-green-400" : state.error ? "bg-red-400" : "bg-accent"
-        }`}
-      />
-      {text}
-    </div>
+    <span
+      title={label}
+      aria-label={label}
+      className={`inline-block h-3 w-3 rounded-full ${
+        connected ? "bg-green-500" : failed ? "bg-red-500" : "bg-accent animate-pulse"
+      }`}
+    />
   );
 }

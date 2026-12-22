@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
+import UserAvatar from "@/components/user-avatar";
 
 const links = [
   { href: "/", label: "Home" },
@@ -69,12 +70,7 @@ export default function Navbar() {
                 className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-accent font-bold text-accent-foreground"
                 aria-label="Open profile menu"
               >
-                {user.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={user.image} alt={user.name} className="h-full w-full object-cover" />
-                ) : (
-                  user.name?.charAt(0).toUpperCase()
-                )}
+                <UserAvatar user={user} className="h-full w-full" />
               </button>
               {dropdownOpen && (
                 <div className="absolute right-0 mt-2 w-56 rounded-xl border border-border bg-card p-2 text-foreground shadow-lg">

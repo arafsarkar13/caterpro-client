@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import BookingForm from "@/components/booking-form";
 import WishlistButton from "@/components/wishlist-button";
+import UserAvatar from "@/components/user-avatar";
 
 export const dynamic = "force-dynamic";
 
@@ -129,12 +130,11 @@ export default async function PackageDetailPage({ params }) {
                 <h3 className="font-semibold">Catered by</h3>
                 <div className="mt-3 flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-primary font-bold text-primary-foreground">
-                    {manager.image || manager.businessImage ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={manager.image || manager.businessImage} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      (manager.displayName || "C").charAt(0).toUpperCase()
-                    )}
+                    <UserAvatar
+                      user={{ name: manager.displayName, image: manager.image || manager.businessImage }}
+                      className="h-full w-full"
+                      fallbackClassName="bg-primary text-primary-foreground"
+                    />
                   </span>
                   <div>
                     <p className="font-medium">{manager.displayName}</p>

@@ -7,6 +7,7 @@ import { Menu, X, LogOut, User } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 import NotificationsBell from "@/components/notifications-bell";
+import UserAvatar from "@/components/user-avatar";
 import { cn } from "@/lib/utils";
 
 // Shared frame for every dashboard: sidebar navigation, top bar, logout.
@@ -93,12 +94,7 @@ export default function DashboardShell({ user, nav, children }) {
                 className="flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-secondary"
               >
                 <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-primary font-bold text-primary-foreground">
-                  {user.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.image} alt={user.name} className="h-full w-full object-cover" />
-                  ) : (
-                    user.name?.charAt(0).toUpperCase()
-                  )}
+                  <UserAvatar user={user} className="h-full w-full" fallbackClassName="bg-primary text-primary-foreground" />
                 </span>
                 <span className="hidden text-sm font-medium sm:block">{user.name}</span>
               </button>

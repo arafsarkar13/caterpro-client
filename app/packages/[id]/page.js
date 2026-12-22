@@ -41,7 +41,7 @@ export default async function PackageDetailPage({ params }) {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-3">
+      <div className="mt-8 grid gap-8 lg:grid-cols-3 lg:gap-12">
         {/* Main info */}
         <div className="lg:col-span-2">
           <p className="text-sm font-semibold uppercase tracking-wide text-accent">
@@ -101,8 +101,8 @@ export default async function PackageDetailPage({ params }) {
         </div>
 
         {/* Sidebar: price + booking + caterer */}
-        <div className="space-y-6">
-          <Card className="sticky top-24">
+        <div className="space-y-6 self-start lg:sticky lg:top-24">
+          <Card>
             <CardContent className="p-6">
               <p className="text-3xl font-bold text-primary">
                 {pkg.pricePerPerson?.toLocaleString()} <span className="text-base font-normal text-muted-foreground">BDT / person</span>

@@ -81,7 +81,7 @@ export default function DashboardShell({ user, nav, children }) {
 
       <div className="md:pl-64">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
+        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6">
           <button className="md:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
             {open ? <X /> : <Menu />}
           </button>

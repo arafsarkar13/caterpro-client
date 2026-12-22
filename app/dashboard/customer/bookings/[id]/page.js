@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiDownload } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -75,6 +75,17 @@ export default function BookingDetailPage() {
       toast.success("Thanks for your review!");
     } catch (err) {
       toast.error(err.message);
+    }
+    setBusy(false);
+  }
+
+  async function downloadQuotation() {
+    setBusy(true);
+    try {
+      await apiDownload(`/api/bookings/${id}/quotation`, `quotation-${id}.pdf`);
+      toast.success("Quotation downloaded");
+    } catch (e) {
+      toast.error(e.message);
     }
     setBusy(false);
   }
@@ -167,6 +178,17 @@ export default function BookingDetailPage() {
                 <p className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-800">
                   Paid on {booking.paidAt ? new Date(booking.paidAt).toLocaleDateString() : ""}. Thank you!
                 </p>
+              )}
+
+              {["confirmed", "preparation", "in_progress", "completed"].includes(booking.status) && (
+                <Button
+                  variant="outline"
+                  className="mt-4 w-full"
+                  onClick={downloadQuotation}
+                  disabled={busy}
+                >
+                  Download Quotation PDF
+                </Button>
               )}
 
               <div className="mt-4 space-y-2">

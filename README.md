@@ -3,7 +3,7 @@
 Frontend for **CaterPro**, a catering service management platform that connects
 customers with professional catering businesses.
 
-- **Live site:** _To be added before submission_
+- **Live site:** https://cater-bd.vercel.app/
 - **Repository:** https://github.com/arafsarkar13/caterpro-client
 - **Backend repository:** https://github.com/arafsarkar13/caterpro-server
 

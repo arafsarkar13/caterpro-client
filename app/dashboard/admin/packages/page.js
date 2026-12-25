@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -39,11 +40,26 @@ export default function AdminPackagesPage() {
     }
   }
 
+  async function remove(pkg) {
+    if (!window.confirm(`Remove "${pkg.name}"? Packages with bookings are hidden instead of deleted.`)) return;
+    try {
+      await apiFetch(`/api/packages/${pkg._id}`, { method: "DELETE" });
+      load(page);
+    } catch (e) {
+      alert(e.message);
+    }
+  }
+
   const selectClass = "h-9 rounded-lg border border-input bg-white px-2 text-sm";
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">All Packages</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">All Packages</h1>
+        <Button asChild>
+          <Link href="/dashboard/admin/packages/new">New Package</Link>
+        </Button>
+      </div>
 
       <form
         onSubmit={(e) => { e.preventDefault(); setPage(1); load(1); }}
@@ -74,6 +90,7 @@ export default function AdminPackagesPage() {
                 <th className="px-5 py-3">Manager</th>
                 <th className="px-5 py-3">Price / person</th>
                 <th className="px-5 py-3">Min guests</th>
+                <th className="px-5 py-3">Availability</th>
                 <th className="px-5 py-3">Visibility</th>
                 <th className="px-5 py-3"></th>
               </tr>
@@ -95,14 +112,27 @@ export default function AdminPackagesPage() {
                   <td className="px-5 py-3">{p.pricePerPerson?.toLocaleString()} BDT</td>
                   <td className="px-5 py-3">{p.minGuests}</td>
                   <td className="px-5 py-3">
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.isAvailable ? "bg-blue-100 text-blue-800" : "bg-gray-200 text-gray-600"}`}>
+                      {p.isAvailable ? "Available" : "Paused"}
+                    </span>
+                  </td>
+                  <td className="px-5 py-3">
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.isVisible ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-600"}`}>
                       {p.isVisible ? "Visible" : "Hidden"}
                     </span>
                   </td>
                   <td className="px-5 py-3">
-                    <Button variant="outline" size="sm" onClick={() => toggleVisibility(p)}>
-                      {p.isVisible ? "Hide" : "Show"}
-                    </Button>
+                    <div className="flex flex-wrap gap-2">
+                      <Button asChild variant="outline" size="sm">
+                        <Link href={`/dashboard/admin/packages/${p._id}`}>Edit</Link>
+                      </Button>
+                      <Button variant="outline" size="sm" onClick={() => toggleVisibility(p)}>
+                        {p.isVisible ? "Hide" : "Show"}
+                      </Button>
+                      <Button variant="ghost" size="sm" className="text-destructive" onClick={() => remove(p)}>
+                        Remove
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}

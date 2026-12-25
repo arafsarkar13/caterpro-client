@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import StatusBadge from "@/components/status-badge";
+import TransactionDetailModal from "@/components/transaction-detail-modal";
 
 const STATUSES = ["pending", "paid", "failed", "cancelled", "refunded"];
 const selectClass = "h-9 rounded-lg border border-input bg-white px-2 text-sm";
@@ -16,6 +18,7 @@ export default function AdminTransactionsPage() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [error, setError] = useState("");
+  const [selectedTransaction, setSelectedTransaction] = useState(null);
 
   function load(p = 1) {
     const params = new URLSearchParams({ page: p, limit: 10 });
@@ -48,6 +51,43 @@ export default function AdminTransactionsPage() {
           </p>
         )}
       </div>
+
+      {data && (
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Card><CardContent className="p-5"><p className="text-sm text-muted-foreground">Revenue received</p><p className="mt-1 text-2xl font-bold">{data.summary?.received?.toLocaleString()} BDT</p></CardContent></Card>
+          <Card><CardContent className="p-5"><p className="text-sm text-muted-foreground">Awaiting payment</p><p className="mt-1 text-2xl font-bold">{data.summary?.pending?.toLocaleString()} BDT</p></CardContent></Card>
+          <Card><CardContent className="p-5"><p className="text-sm text-muted-foreground">Awaiting count</p><p className="mt-1 text-2xl font-bold">{data.summary?.awaitingCount}</p></CardContent></Card>
+        </div>
+      )}
+
+      {data?.awaitingPayment?.length > 0 && (
+        <Card className="border-accent bg-accent/10">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h2 className="font-semibold">Completed bookings awaiting payment</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {data.summary?.awaitingCount} bookings · {data.summary?.pending?.toLocaleString()} BDT pending
+                </p>
+              </div>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/dashboard/admin/bookings?awaiting=true">View all</Link>
+              </Button>
+            </div>
+            <div className="mt-4 divide-y divide-border">
+              {data.awaitingPayment.map((b) => (
+                <div key={b._id} className="flex items-center justify-between py-2 text-sm">
+                  <div>
+                    <p className="font-medium">{b.packageName}</p>
+                    <p className="text-xs text-muted-foreground">{b.customerName} · {b.managerName}</p>
+                  </div>
+                  <span className="font-semibold">{b.totalAmount?.toLocaleString()} BDT</span>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardContent className="p-4">
@@ -99,9 +139,12 @@ export default function AdminTransactionsPage() {
                   <td className="px-5 py-3"><StatusBadge status={t.status} /></td>
                   <td className="px-5 py-3 text-muted-foreground">{t.createdAt ? new Date(t.createdAt).toLocaleDateString() : "-"}</td>
                   <td className="px-5 py-3">
-                    {t.status === "paid" && (
-                      <Button variant="outline" size="sm" onClick={() => refund(t)}>Refund</Button>
-                    )}
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" onClick={() => setSelectedTransaction(t._id)}>View</Button>
+                      {t.status === "paid" && (
+                        <Button variant="outline" size="sm" onClick={() => refund(t)}>Refund</Button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -123,6 +166,12 @@ export default function AdminTransactionsPage() {
           ))}
         </div>
       )}
+
+      <TransactionDetailModal
+        transactionId={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
+        bookingBase="/dashboard/admin/bookings"
+      />
     </div>
   );
 }

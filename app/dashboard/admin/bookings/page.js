@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,22 +14,30 @@ const selectClass = "h-9 rounded-lg border border-input bg-white px-2 text-sm";
 
 export default function AdminBookingsPage() {
   const [data, setData] = useState(null);
-  const [filters, setFilters] = useState({ search: "", status: "", paymentStatus: "", awaiting: "" });
+  const [managers, setManagers] = useState([]);
+  const [filters, setFilters] = useState({ search: "", manager: "", status: "", paymentStatus: "", awaiting: "", from: "", to: "" });
   const [page, setPage] = useState(1);
   const [error, setError] = useState("");
 
   function load(p = 1, f = filters) {
     const params = new URLSearchParams({ page: p, limit: 10 });
     if (f.search) params.set("search", f.search);
+    if (f.manager) params.set("manager", f.manager);
     if (f.status) params.set("status", f.status);
     if (f.paymentStatus) params.set("paymentStatus", f.paymentStatus);
     if (f.awaiting) params.set("awaiting", "true");
+    if (f.from) params.set("from", f.from);
+    if (f.to) params.set("to", f.to);
     apiFetch(`/api/bookings?${params}`)
       .then(setData)
       .catch((e) => setError(e.message));
   }
 
   useEffect(() => {
+    apiFetch("/api/admin/managers")
+      .then((res) => setManagers(res.data || []))
+      .catch(() => {});
+
     const awaiting = new URLSearchParams(window.location.search).get("awaiting");
     if (awaiting === "true") {
       const f = { ...filters, awaiting: "true" };
@@ -61,6 +70,12 @@ export default function AdminBookingsPage() {
             className="flex flex-wrap gap-2"
           >
             <Input value={filters.search} onChange={(e) => setFilters({ ...filters, search: e.target.value })} placeholder="Customer name..." className="max-w-xs" />
+            <select value={filters.manager} onChange={(e) => setFilters({ ...filters, manager: e.target.value })} className={selectClass}>
+              <option value="">All managers</option>
+              {managers.map((m) => (
+                <option key={m.id || m._id} value={m.id || m._id}>{m.businessName || m.name}</option>
+              ))}
+            </select>
             <select value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })} className={selectClass}>
               <option value="">All statuses</option>
               {BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s.replace(/_/g, " ")}</option>)}
@@ -69,6 +84,8 @@ export default function AdminBookingsPage() {
               <option value="">All payments</option>
               {PAYMENT_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
+            <Input type="date" value={filters.from} onChange={(e) => setFilters({ ...filters, from: e.target.value })} className="w-auto" />
+            <Input type="date" value={filters.to} onChange={(e) => setFilters({ ...filters, to: e.target.value })} className="w-auto" />
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={filters.awaiting === "true"} onChange={(e) => setFilters({ ...filters, awaiting: e.target.checked ? "true" : "" })} />
               Awaiting payment only
@@ -102,6 +119,9 @@ export default function AdminBookingsPage() {
                   {b.adminNote && <p className="mt-1 text-sm text-muted-foreground">Note: {b.adminNote}</p>}
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={`/dashboard/admin/bookings/${b._id}`}>View</Link>
+                  </Button>
                   <Button variant="outline" size="sm" onClick={() => moderate(b, { flagged: !b.flagged })}>
                     {b.flagged ? "Unflag" : "Flag"}
                   </Button>

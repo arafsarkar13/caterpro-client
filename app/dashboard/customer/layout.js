@@ -3,6 +3,7 @@ import DashboardShell from "@/components/dashboard-shell";
 
 const nav = [
   { href: "/dashboard/customer", label: "Overview" },
+  { href: "/dashboard/customer/packages", label: "Packages" },
   { href: "/dashboard/customer/bookings", label: "My Bookings" },
   { href: "/dashboard/customer/wishlist", label: "Wishlist" },
   { href: "/dashboard/customer/payments", label: "Payments" },

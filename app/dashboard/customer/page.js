@@ -39,7 +39,7 @@ export default function CustomerOverview() {
           <p className="text-sm text-muted-foreground">Track your bookings and payments.</p>
         </div>
         <Button asChild>
-          <Link href="/packages">Explore Packages</Link>
+          <Link href="/dashboard/customer/packages">Explore Packages</Link>
         </Button>
       </div>
 

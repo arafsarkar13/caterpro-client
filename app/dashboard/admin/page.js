@@ -5,6 +5,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import MonthlyRevenueChart from "@/components/monthly-revenue-chart";
 
 function StatCard({ label, value }) {
   return (
@@ -30,42 +31,29 @@ export default function AdminOverview() {
   if (error) return <p className="text-destructive">{error}</p>;
   if (!data) return <p className="text-muted-foreground">Loading admin dashboard...</p>;
 
-  const maxMonth = Math.max(...(data.monthlyRevenue || []).map((m) => m.revenue), 1);
-
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" size="sm"><Link href="/dashboard/admin/requests">Booking requests</Link></Button>
+          <Button asChild variant="outline" size="sm"><Link href="/dashboard/admin/events">Events</Link></Button>
+          <Button asChild variant="outline" size="sm"><Link href="/dashboard/admin/calendar">Calendar</Link></Button>
+        </div>
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Customers" value={data.totalCustomers} />
         <StatCard label="Managers" value={data.totalManagers} />
         <StatCard label="Packages" value={data.totalPackages} />
         <StatCard label="Bookings" value={data.totalBookings} />
+        <StatCard label="Pending requests" value={data.pendingRequests} />
+        <StatCard label="Active events" value={data.activeEvents} />
         <StatCard label="Completed events" value={data.totalCompletedEvents} />
         <StatCard label="Revenue (BDT)" value={data.totalRevenue?.toLocaleString()} />
       </div>
 
-      {/* Monthly revenue */}
-      {data.monthlyRevenue?.length > 0 && (
-        <Card>
-          <CardContent className="p-6">
-            <h2 className="font-semibold">Monthly revenue</h2>
-            <div className="mt-6 flex h-40 items-end gap-3">
-              {data.monthlyRevenue.slice(-8).map((m) => (
-                <div key={m.label} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-xs text-muted-foreground">{m.revenue.toLocaleString()}</span>
-                  <div
-                    className="w-full rounded-t bg-primary"
-                    style={{ height: `${Math.max((m.revenue / maxMonth) * 100, 4)}%` }}
-                    title={`${m.label}: ${m.revenue} BDT`}
-                  />
-                  <span className="text-xs text-muted-foreground">{m.label.slice(5)}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      <MonthlyRevenueChart months={data.monthlyRevenue} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Status distribution */}

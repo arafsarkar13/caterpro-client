@@ -5,6 +5,7 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import MonthlyRevenueChart from "@/components/monthly-revenue-chart";
 
 function StatCard({ label, value }) {
   return (
@@ -30,8 +31,6 @@ export default function ManagerOverview() {
   if (error) return <p className="text-destructive">{error}</p>;
   if (!data) return <p className="text-muted-foreground">Loading your dashboard...</p>;
 
-  const maxMonth = Math.max(...(data.monthlyRevenue || []).map((m) => m.revenue), 1);
-
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -55,27 +54,7 @@ export default function ManagerOverview() {
         <StatCard label="Awaiting amount (BDT)" value={data.completedAwaitingPayment?.amount?.toLocaleString()} />
       </div>
 
-      {/* Monthly revenue chart (simple CSS bars - no chart library needed) */}
-      {data.monthlyRevenue?.length > 0 && (
-        <Card>
-          <CardContent className="p-6">
-            <h2 className="font-semibold">Monthly revenue</h2>
-            <div className="mt-6 flex h-40 items-end gap-3">
-              {data.monthlyRevenue.slice(-8).map((m) => (
-                <div key={m.label} className="flex flex-1 flex-col items-center gap-1">
-                  <span className="text-xs text-muted-foreground">{m.revenue.toLocaleString()}</span>
-                  <div
-                    className="w-full rounded-t bg-primary"
-                    style={{ height: `${Math.max((m.revenue / maxMonth) * 100, 4)}%` }}
-                    title={`${m.label}: ${m.revenue} BDT`}
-                  />
-                  <span className="text-xs text-muted-foreground">{m.label.slice(5)}</span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      <MonthlyRevenueChart months={data.monthlyRevenue} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Status distribution */}

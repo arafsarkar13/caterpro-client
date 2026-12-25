@@ -58,8 +58,11 @@ packages, categories, bookings, transactions, and partner applications.
 
 - Platform overview statistics
 - Manager and customer management, role changes, activation/deactivation
-- Package, category, and booking moderation
-- Transaction monitoring and refund status management
+- Manager business profile management and admin personal profile management
+- Package create/edit/delete, visibility, and availability moderation
+- Booking request accept/reject, event progress, and event calendar management
+- Category CRUD and booking/transaction moderation
+- Transaction monitoring, revenue summaries, awaiting-payment tracking, and refund status management
 - Partner application approval workflow
 
 ### Other

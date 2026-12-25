@@ -6,10 +6,12 @@ import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/status-badge";
+import TransactionDetailModal from "@/components/transaction-detail-modal";
 
 export default function ManagerPaymentsPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [selectedTransaction, setSelectedTransaction] = useState(null);
 
   useEffect(() => {
     apiFetch("/api/payments/manager")
@@ -70,7 +72,8 @@ export default function ManagerPaymentsPage() {
                     <th className="pb-2 pr-4">Package</th>
                     <th className="pb-2 pr-4">Amount</th>
                     <th className="pb-2 pr-4">Method</th>
-                    <th className="pb-2">Status</th>
+                    <th className="pb-2 pr-4">Status</th>
+                    <th className="pb-2"></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -82,6 +85,7 @@ export default function ManagerPaymentsPage() {
                       <td className="py-2 pr-4 font-semibold">{t.amount?.toLocaleString()} BDT</td>
                       <td className="py-2 pr-4">{t.method || "-"}</td>
                       <td className="py-2"><StatusBadge status={t.status} /></td>
+                      <td className="py-2"><Button variant="outline" size="sm" onClick={() => setSelectedTransaction(t._id)}>View</Button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -90,6 +94,12 @@ export default function ManagerPaymentsPage() {
           )}
         </CardContent>
       </Card>
+
+      <TransactionDetailModal
+        transactionId={selectedTransaction}
+        onClose={() => setSelectedTransaction(null)}
+        bookingBase="/dashboard/manager/bookings"
+      />
     </div>
   );
 }

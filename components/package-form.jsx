@@ -27,12 +27,14 @@ const emptyForm = {
 };
 
 // Create or edit one package. Menu items live INSIDE the package (no separate menu page).
-// mode="new" posts to /api/packages, mode="edit" loads the package and PUTs it back.
-export default function PackageForm({ mode = "new", packageId = null }) {
+// Manager modes create/edit for the signed-in manager; admin modes can target a manager and use admin pages.
+export default function PackageForm({ mode = "new", packageId = null, managerId = null, redirectTo = "/dashboard/manager/packages" }) {
   const router = useRouter();
+  const isAdminMode = mode === "admin-new" || mode === "admin-edit";
+  const isEditMode = mode === "edit" || mode === "admin-edit";
   const [form, setForm] = useState(emptyForm);
   const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(mode === "edit");
+  const [loading, setLoading] = useState(isEditMode);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -41,8 +43,9 @@ export default function PackageForm({ mode = "new", packageId = null }) {
       .then((res) => setCategories(res.data || []))
       .catch(() => {});
 
-    if (mode === "edit" && packageId) {
-      apiFetch(`/api/packages/${packageId}`)
+    if (isEditMode && packageId) {
+      const endpoint = isAdminMode ? `/api/packages/admin/${packageId}` : `/api/packages/${packageId}`;
+      apiFetch(endpoint)
         .then((res) => {
           const p = res.data;
           setForm({
@@ -60,7 +63,7 @@ export default function PackageForm({ mode = "new", packageId = null }) {
         .catch((e) => toast.error(e.message))
         .finally(() => setLoading(false));
     }
-  }, [mode, packageId]);
+  }, [isEditMode, isAdminMode, packageId]);
 
   function set(field, value) {
     setForm({ ...form, [field]: value });
@@ -88,14 +91,16 @@ export default function PackageForm({ mode = "new", packageId = null }) {
         pricePerPerson: Number(form.pricePerPerson),
         minGuests: Number(form.minGuests),
       };
-      if (mode === "edit") {
+      if (mode === "admin-new") body.managerId = managerId;
+
+      if (isEditMode) {
         await apiFetch(`/api/packages/${packageId}`, { method: "PUT", body: JSON.stringify(body) });
         toast.success("Package updated");
       } else {
         await apiFetch("/api/packages", { method: "POST", body: JSON.stringify(body) });
         toast.success("Package created");
       }
-      router.push("/dashboard/manager/packages");
+      router.push(redirectTo);
       router.refresh();
     } catch (error) {
       toast.error(error.message);
@@ -244,7 +249,7 @@ export default function PackageForm({ mode = "new", packageId = null }) {
 
       <div className="flex gap-3">
         <Button type="submit" disabled={saving}>
-          {saving ? "Saving..." : mode === "edit" ? "Save changes" : "Create package"}
+          {saving ? "Saving..." : isEditMode ? "Save changes" : "Create package"}
         </Button>
         <Button type="button" variant="outline" onClick={() => router.back()}>
           Cancel
